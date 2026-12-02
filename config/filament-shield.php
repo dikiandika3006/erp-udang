@@ -214,6 +214,10 @@ return [
         'prefix' => 'view',
         'exclude' => [
             Dashboard::class,
+            App\Filament\Pages\Faq::class,
+            App\Filament\Pages\Panduan::class,
+            App\Filament\Pages\About::class,
+            App\Filament\Pages\ChangePassword::class,
         ],
     ],
 

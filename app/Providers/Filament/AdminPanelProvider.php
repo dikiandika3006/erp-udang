@@ -2,7 +2,10 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\ChangePassword;
+use App\Filament\Pages\Panduan;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
+use Filament\Actions\Action;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -58,6 +61,13 @@ class AdminPanelProvider extends PanelProvider
                 NavigationGroup::make('Laporan'),
                 NavigationGroup::make('Master Data')->collapsed(),
                 NavigationGroup::make('Pengaturan')->collapsed(),
+                NavigationGroup::make('Bantuan'),
+            ])
+            ->userMenuItems([
+                Action::make('change-password')->label('Ganti Password')->icon('heroicon-o-key')
+                    ->url(fn () => ChangePassword::getUrl()),
+                Action::make('panduan')->label('Buku Panduan')->icon('heroicon-o-book-open')
+                    ->url(fn () => Panduan::getUrl()),
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
